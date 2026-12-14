@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Component Styles — Buttons, Cards, Inputs, Badges & Project Overlays
+   ========================================================================== */
+
+/* Primary Action Button */
+.kai-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--first-color);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-button);
+  transition: background-color var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.kai-button:hover {
+  background-color: var(--first-color-alt);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-button-hover);
+}
+
+.kai-button:active {
+  transform: translateY(0);
+}
+
+.kai-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Secondary Ghost Button */
+.kai-button-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color-strong);
+  background-color: var(--container-color);
+  color: var(--title-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--duration-base) ease,
+    color var(--duration-base) ease,
+    background-color var(--duration-base) ease,
+    transform var(--duration-base) var(--ease-standard);
+}
+
+.kai-button-ghost:hover {
+  border-color: var(--first-color);
+  color: var(--first-color);
+  transform: translateY(-2px);
+}
+
+/* Icon Button */
+.kai-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--container-color);
+  color: var(--title-color);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) ease;
+}
+
+.kai-icon-btn:hover {
+  border-color: var(--first-color);
+  color: var(--first-color);
+  transform: translateY(-2px);
+}
+
+/* Elevated Card Surface */
+.kai-card {
+  background-color: var(--container-color);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.kai-card-hover:hover {
+  border-color: var(--first-color-border);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+/* Form Inputs & Search Bar */
+.kai-input {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  color: var(--title-color);
+  font-size: 0.875rem;
+  transition: border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.kai-input::placeholder {
+  color: var(--text-color-light);
+}
+
+.kai-input:focus {
+  outline: none;
+  border-color: var(--first-color);
+  box-shadow: 0 0 0 3px var(--first-color-soft);
+}
+
+.kai-input[aria-invalid="true"] {
+  border-color: var(--status-error);
+}
+
+/* Technical Tag Chips */
+.kai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--body-color);
+  padding: 0.25rem 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-color);
+  transition: border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.kai-chip:hover {
+  border-color: var(--first-color-border);
+  color: var(--title-color);
+}
+
+.kai-chip--accent {
+  border-color: var(--first-color-border);
+  background-color: var(--first-color-soft);
+  color: var(--first-color);
+  font-weight: 600;
+}
+
+/* Project Card Slide-Up Overlay (Bedimcode Kai projects__modal) */
+.kai-project-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  opacity: 0;
+  transform: translateY(1rem);
+  background: linear-gradient(
+    180deg,
+    hsla(var(--hue), 18%, 8%, 0.12) 0%,
+    hsla(var(--hue), 18%, 8%, 0.94) 56%
+  );
+  transition: opacity 280ms var(--ease-standard),
+    transform 280ms var(--ease-standard);
+}
+
+.group:hover .kai-project-overlay,
+.group:focus-within .kai-project-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating Scroll-Up Control */
+.kai-scrollup {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: var(--z-header);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--first-color);
+  color: #ffffff;
+  box-shadow: var(--shadow-button);
+  transition: transform var(--duration-base) var(--ease-standard),
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-base) ease;
+}
+
+.kai-scrollup:hover {
+  background-color: var(--first-color-alt);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* Accessible Keyboard Focus Rings */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--first-color);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--first-color);
+  box-shadow: 0 0 0 3px var(--first-color-soft);
+}
